@@ -45,12 +45,15 @@ Luego de realizar la compactación, para reducir la cantidad de segmentos, se to
 ##### Ventajas
 
 🟩 Escrituras muy rápidas ya que siempre se agregan al final del archivo
+
 🟩 Lecturas de alto rendimiento ya que todo el índice se encuentra en la RAM
 
 ##### Desventajas
 
 🟥 Todas las claves deben caber en la RAM por lo que requiere mucha memoria
+
 🟥 Debido a que usa un hash map, las consultas de rango son ineficientes
+
 🟥 Como los datos están desordenados, la compactación
 
 #### Casos de uso
@@ -90,12 +93,17 @@ El gran problema de los LSM-Trees es que, si una clave no existe, el motor tendr
 ##### Ventajas
 
 🟩 Alto rendimiento de escritura ya que las escrituras aleatorias se transforman en escrituras secuenciales, esta escritura secuencial es rápida porque se encuentra en posiciones adyacentes del disco.
+
 🟩 Mejor compresión y eficiencia de espacio gracias al merging y compactation
+
 🟩 Consultas de rango eficientes (datos entre un valor y otro)
+
 ##### Desventajas
 
 🟥 El proceso de compactación en segundo plano puede consumir recursos del disco causando latencia inesperada en algunas ocasiones
+
 🟥 Lentitud en lecturas: Buscar una clave puede requerir revisar la memtable y varios segmentos de SSTables en diferentes niveles antes de encontrar el valor o confirmar que no existe
+
 🟥 A persar de que su escritura secuencial es muy rápida sufren de Write Amplification. Un mismo dato se escribe y se mueve varias veces durante los procesos de compactación y merging
 
 #### Casos de uso
@@ -145,13 +153,17 @@ Esto elimina el costo de los saltos de lectura al disco (disk seeks), haciendo q
 ##### Ventajas
 
 🟩 Alto rendimiento en las lecturas
+
 🟩 Buen soporte para realizar transacciones debido a los bloqueos
+
 🟩 Rendimiento estable, ya que no ocurren latencias inesperadas por la compactación y el merging
+
 🟩 Los B-Trees son más fáciles de bloquear a nivel de página, lo que facilita implementar aislamiento de transacciones de forma robusta.
 
 ##### Desventajas
 
 🟥 Lento en la escritura, debido a que tiene que escribir minimo 2 veces, una al WAL y otra al B-Tree el cual requiere un recorrido para insertar donde van los datos
+
 🟥 Fragmentación debido al limitado tamaño de las páginas y que muchas veces los datos son más pequeños o más grandes
 
 #### Casos de uso
